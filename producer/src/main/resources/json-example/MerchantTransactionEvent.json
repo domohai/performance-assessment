@@ -1,0 +1,55 @@
+{
+  "nabEventVersion": "1.0",
+  "id": "123e4567-e89b-12d3-a456-426614174000",
+  "time": 20230425,
+  "subject": "Merchant Fraud Assessment",
+  "source": "MerchantTransaction",
+  "type": "MerchantTransactionEvent",
+  "correlationId": [
+    "9e8b7f6c-4d3e-11ec-81d3-0242ac130003"
+  ],
+  "producer": "SPL-636",
+  "traceId": null,
+  "data": {
+    "com.nab.frauddetect.kafka.merchant.transaction.MerchantTransactionEventData": {
+      "merchantTransactionEventHeader": {
+        "com.nab.frauddetect.kafka.merchant.transaction.MerchantTransactionEventHeader": {
+          "faEpisodeId": null,
+          "faEventId": null,
+          "eventSubTypeCode": null,
+          "profileBrand": null,
+          "busCapability": {
+            "string": "Fraud"
+          },
+          "eventPortfolio": {
+            "string": "Merchant-Fraud"
+          },
+          "eventType": {
+            "string": "CONNEX_FIN_TRAN"
+          },
+          "profileIdentifier": null
+        }
+      },
+      "merchantTransactionEventBody": {
+        "com.nab.frauddetect.kafka.merchant.transaction.MerchantTransactionEventBody": {
+          "id": {
+            "string": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "ebnumber": null,
+          "encryptedPan": null,
+          "eventDateTime": null,
+          "inputRequestData": {
+            "string": "{\"transactionId\":\"txn_001\",\"amount\":100.00,\"currency\":\"AUD\",\"merchantId\":\"m_12345\",\"customerId\":\"c_67890\",\"transactionDate\":\"2023-04-25T10:00:00Z\"}"
+          },
+          "enrichmentData": null,
+          "scoringEngines": null,
+          "assessmentOutcome": null,
+          "profileVariables": null,
+          "rulesOutcome": {
+            "string": "[]"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,321 @@
+{
+    "name": "MerchantTransactionEvent",
+    "type": "record",
+    "namespace": "com.nab.frauddetect.kafka.merchant.transaction",
+    "doc": "This is internal topic to hold merchant transaction events",
+    "fields": [
+        {
+            "name": "nabEventVersion",
+            "type": "string",
+            "default": "1.0"
+        },
+        {
+            "name": "id",
+            "type": "string"
+        },
+        {
+            "name": "time",
+            "type": {
+                "type": "long",
+                "logicalType": "local-timestamp-millis"
+            }
+        },
+        {
+            "name": "subject",
+            "type": "string"
+        },
+        {
+            "name": "source",
+            "type": "string"
+        },
+        {
+            "name": "type",
+            "type": "string"
+        },
+        {
+            "name": "correlationId",
+            "type": {
+                "type": "array",
+                "items": "string"
+            }
+        },
+        {
+            "name": "producer",
+            "type": "string"
+        },
+        {
+            "name": "traceId",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "data",
+            "type": [
+                "null",
+                {
+                    "name": "MerchantTransactionEventData",
+                    "type": "record",
+                    "fields": [
+                        {
+                            "name": "merchantTransactionEventHeader",
+                            "type": [
+                                "null",
+                                {
+                                    "name": "MerchantTransactionEventHeader",
+                                    "type": "record",
+                                    "fields": [
+                                        {
+                                            "name": "fcEpisodeId",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "fcEventId",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "eventType",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "eventSubTypeCode",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "profileBrand",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "busCapability",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "eventPortfolio",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "profileIdentifiers",
+                                            "type": [
+                                                "null",
+                                                {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "name": "ProfileIdentifier",
+                                                        "type": "record",
+                                                        "fields": [
+                                                            {
+                                                                "name": "idType",
+                                                                "type": [
+                                                                    "null",
+                                                                    "string"
+                                                                ],
+                                                                "default": null
+                                                            },
+                                                            {
+                                                                "name": "idValue",
+                                                                "type": [
+                                                                    "null",
+                                                                    "string"
+                                                                ],
+                                                                "default": null
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            ],
+                                            "default":  null
+                                        },
+                                    ]
+                                }
+                            ],
+                            "default": null
+                        },
+                        {
+                            "name": "merchantTransactionEventBody",
+                            "type": [
+                                "null",
+                                {
+                                    "name": "MerchantTransactionEventBody",
+                                    "type": "record",
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "ebnumber",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "encryptedPan",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "eventDateTime",
+                                            "type": [
+                                                "null",
+                                                {
+                                                    "type": "long",
+                                                    "logicalType": "local-timestamp-millis"
+                                                }
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "inputRequestData",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "enrichmentData",
+                                            "type": [
+                                                "null",
+                                                {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "name": "EnrichmentData",
+                                                        "type": "record",
+                                                        "fields": [
+                                                            {
+                                                                "name": "enrichmentSourceKey",
+                                                                "type": [
+                                                                    "null",
+                                                                    "string"
+                                                                ],
+                                                                "default": null
+                                                            },
+                                                            {
+                                                                "name": "enrichmentOutcome",
+                                                                "type": [
+                                                                    "null",
+                                                                    "string"
+                                                                ],
+                                                                "default": null
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "scoringEngines",
+                                            "type": [
+                                                "null",
+                                                {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "name": "ScoringEngine",
+                                                        "type": "record",
+                                                        "fields": [
+                                                            {
+                                                                "name": "scoringEngineKey",
+                                                                "type": [
+                                                                    "null",
+                                                                    "string"
+                                                                ],
+                                                                "default": null
+                                                            },
+                                                            {
+                                                                "name": "scoringInput",
+                                                                "type": [
+                                                                    "null",
+                                                                    "string"
+                                                                ],
+                                                                "default": null
+                                                            },
+                                                            {
+                                                                "name": "scoringOutcome",
+                                                                "type": [
+                                                                    "null",
+                                                                    "string"
+                                                                ],
+                                                                "default": null
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "assessmentOutcome",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "profileVariables",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null
+                                        },
+                                        {
+                                            "name": "rulesOutcome",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null
+                                        },
+                                    ]
+                                }
+                            ],
+                            "default": null
+                        }
+                    ]
+                }
+            ],
+            "default": null
+        },
+    ]
+}

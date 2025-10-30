@@ -1,0 +1,10 @@
+[
+    {
+        "namespace": "com.nab.frauddetect.kafka",
+        "type": "record",
+        "name": "MerchantTransactionEventKey",
+        "fields": [
+            { "name": "merchantTransactionId", "type": "string" }
+        ]
+    }
+]
