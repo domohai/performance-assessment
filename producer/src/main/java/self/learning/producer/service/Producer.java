@@ -15,9 +15,9 @@ import java.util.concurrent.CompletableFuture;
 @Service
 @RequiredArgsConstructor
 public class Producer {
-    private KafkaTemplate<MerchantTransactionEventKey, MerchantTransactionEvent> producer;
+    private final KafkaTemplate<MerchantTransactionEventKey, MerchantTransactionEvent> producer;
     
-    @Value("${spring.kafka.producer.topic")
+    @Value("${spring.kafka.producer.topic}")
     private String topicName;
     
     public void send(MerchantTransactionEvent record, String messageId) {

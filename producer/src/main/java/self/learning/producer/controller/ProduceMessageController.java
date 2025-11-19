@@ -11,6 +11,7 @@ import org.apache.avro.specific.SpecificRecordBase;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -35,9 +36,10 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 public class ProduceMessageController {
     private final Producer producer;
     
-    @PostMapping(value = "/publish")
+    @PostMapping(value = "/v{version}/publish")
     public Callable<ResponseEntity<String>> produceAThousandMessages(
-            @RequestParam(name = "times") int times
+            @RequestParam(name = "times") final int times,
+            @PathVariable(name = "version") final int version
     ) throws IOException, ExecutionException, InterruptedException {
         MerchantTransactionEvent merchantTransactionEvent = parseAndLoad("json-example/MerchantTransactionEvent-1.json", MerchantTransactionEvent.class, MerchantTransactionEvent.getClassSchema());
         List<CompletableFuture<Void>> futures = new ArrayList<>();
@@ -51,7 +53,7 @@ public class ProduceMessageController {
     }
     
     private void sendAThousandMessages(final MerchantTransactionEvent merchantTransactionEvent) {
-        for (int i = 0; i < 1000; i++) {
+        for (int i = 0; i < 10; i++) {
             String messageId = UUID.randomUUID().toString();
             merchantTransactionEvent.setId(messageId);
             merchantTransactionEvent.getData().getMerchantTransactionEventBody().setEbnumber(getEbNumber());

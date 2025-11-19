@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/merchant_data_service
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  kafka:
+    bootstrap-servers: localhost:9092,localhost:9093
+    consumer:
+      properties:
+        schema.registry.url: http://localhost:8081
+
+server:
+  port: 8091
+
+logging:
+  level:
+    root: DEBUG
+    org.springframework: DEBUG
+    org.springframework.kafka: DEBUG
+    org.flywaydb: DEBUG
+    org.postgresql: DEBUG
+    org.hibernate: DEBUG

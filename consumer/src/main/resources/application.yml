@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: consumer
+  profiles:
+    active: dev
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  kafka:
+    consumer:
+      group-id: merchant-transaction-consumer-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.key.delegate.class: io.confluent.kafka.serializers.KafkaAvroDeserializer
+        spring.deserializer.value.delegate.class: io.confluent.kafka.serializers.KafkaAvroDeserializer
+    listener:
+      ack-mode: MANUAL_IMMEDIATE
+      concurrency: 2
+      idle-event-interval: 30000
+      log-container-config: true
+
+server:
+  servlet:
+    context-path: /consumer
+
+logging:
+  level:
+    root: DEBUG
+    org.springframework: DEBUG
+    org.springframework.kafka: DEBUG
+    org.flywaydb: DEBUG
+    org.postgresql: DEBUG
+    org.hibernate: DEBUG

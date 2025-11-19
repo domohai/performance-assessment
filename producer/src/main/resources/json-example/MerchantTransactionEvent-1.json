@@ -9,34 +9,45 @@
   "producer": "SPL-636",
   "traceId": null,
   "data": {
-    "merchantTransactionEventHeader": {
-      "faEpisodeId": null,
-      "faEventId": null,
-      "eventSubTypeCode": null,
-      "profileBrand": null,
-      "busCapability": "Fraud",
-      "eventPortfolio": "Merchant-Fraud",
-      "eventType": "CONNEX_FIN_TRAN",
-      "profileIdentifier": null
-    },
-    "merchantTransactionEventBody": {
-      "id": "123e4567-e89b-12d3-a456-426614174000",
-      "ebnumber": null,
-      "encryptedPan": null,
-      "eventDateTime": null,
-      "inputRequestData": {
-        "transactionId": "txn_001",
-        "amount": 100.00,
-        "currency": "AUD",
-        "merchantId": "m_12345",
-        "customerId": "c_67890",
-        "transactionDate": "2023-04-25T10:00:00Z"
+    "com.nab.frauddetect.kafka.merchant.transaction.MerchantTransactionEventData": {
+      "merchantTransactionEventHeader": {
+        "com.nab.frauddetect.kafka.merchant.transaction.MerchantTransactionEventHeader": {
+          "fcEpisodeId": null,
+          "fcEventId": null,
+          "eventSubTypeCode": null,
+          "profileBrand": null,
+          "busCapability": {
+            "string": "Fraud"
+          },
+          "eventPortfolio": {
+            "string": "MERCHANT-FRAUD"
+          },
+          "eventType": {
+            "string": "CONNEX_FIN_TRAN"
+          },
+          "profileIdentifiers": null
+        }
       },
-      "enrichmentData": null,
-      "scoringEngines": null,
-      "assessmentOutcome": null,
-      "profileVariables": null,
-      "rulesOutcome": "[]"
+      "merchantTransactionEventBody": {
+        "com.nab.frauddetect.kafka.merchant.transaction.MerchantTransactionEventBody": {
+          "id": {
+            "string": "441e4567-e89b-12d3-a456-426614174001"
+          },
+          "ebnumber": null,
+          "encryptedPan": null,
+          "eventDateTime": null,
+          "inputRequestData": {
+            "string": "{\"transactionId\":\"TX123456789\",\"amount\":150.75,\"currency\":\"AUD\",\"merchantId\":\"M12345\",\"customerId\":\"C67890\",\"transactionDateTime\":\"2023-04-25T10:15:30Z\"}"
+          },
+          "enrichmentData": null,
+          "scoringEngines": null,
+          "assessmentOutcome": null,
+          "profileVariables": null,
+          "rulesOutcome": {
+            "string": "[]"
+          }
+        }
+      }
     }
   }
 }
